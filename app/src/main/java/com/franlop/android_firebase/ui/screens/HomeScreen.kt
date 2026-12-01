@@ -65,6 +65,8 @@ import com.franlop.android_firebase.utils.AuthManager
 import com.franlop.android_firebase.utils.CloudStorageManager
 import com.franlop.android_firebase.utils.FirestoreManager
 import com.franlop.android_firebase.utils.RealtimeManager
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.google.firebase.crashlytics.setCustomKeys
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -138,7 +140,20 @@ fun HomeScreen(analytics: AnalyticsManager, auth: AuthManager, navigation: NavCo
                 actions = {
                     IconButton(
                         onClick = {
+                            val crashlytics = FirebaseCrashlytics.getInstance()
+                            crashlytics.setCustomKey("pruebaClaveHome", "Valor a enviar")
+                            crashlytics.log("Mensaje log desde HomeScreen")
+                            crashlytics.setUserId(user?.uid ?: "No Id Found")
+                            crashlytics.setCustomKeys {
+                                key("str", "hello")
+                                key("bool", true)
+                                key("int", 5)
+                                key("long", 5.8)
+                                key("float", 1.0f)
+                                key("double", 1.0)
+                            }
 
+                            throw RuntimeException("Error forzado desde HomeScreen")
                         }
                     ) {
                         Icon(Icons.Default.Warning, contentDescription = "Forzar Error")
